@@ -1,0 +1,37 @@
+<!DOCTYPE html>  
+<html lang="zh">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>登录 - 交易训练营</title>  
+    <style>  
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;}  
+        .card { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 300px; }  
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;}  
+        button { width: 100%; padding: 12px; background: #2196F3; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;}  
+        .links { margin-top: 15px; text-align: center; font-size: 14px; }  
+        .flash { color: red; margin-bottom: 10px; text-align: center; }  
+    </style>  
+</head>  
+<body>  
+    <div class="card">  
+        <h2 style="text-align: center; color: #333;">🔑 登录</h2>  
+          
+        {% with messages = get_flashed_messages() %}  
+          {% if messages %}  
+            <div class="flash">{{ messages[0] }}</div>  
+          {% endif %}  
+        {% endwith %}  
+  
+        <form method="post">  
+            <input type="text" name="username" placeholder="用户名" required>  
+            <input type="password" name="password" placeholder="密码" required>  
+            <button type="submit">进入训练</button>  
+        </form>  
+        <div class="links">  
+            还没有账号? <a href="/register">去注册</a> | <a href="/">先逛逛</a>  
+        </div>  
+    </div>  
+</body>  
+</html>  
+

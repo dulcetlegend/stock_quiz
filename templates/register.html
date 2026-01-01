@@ -1,0 +1,37 @@
+<!DOCTYPE html>  
+<html lang="zh">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>注册 - 交易训练营</title>  
+    <style>  
+        /* 复用登录页样式，简单处理 */  
+        body { font-family: 'Segoe UI', sans-serif; background: #f0f2f5; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0;}  
+        .card { background: white; padding: 40px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 300px; }  
+        input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 4px; box-sizing: border-box;}  
+        button { width: 100%; padding: 12px; background: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;}  
+        .flash { color: red; margin-bottom: 10px; text-align: center; }  
+    </style>  
+</head>  
+<body>  
+    <div class="card">  
+        <h2 style="text-align: center; color: #333;">📝 注册新用户</h2>  
+          
+        {% with messages = get_flashed_messages() %}  
+          {% if messages %}  
+            <div class="flash">{{ messages[0] }}</div>  
+          {% endif %}  
+        {% endwith %}  
+  
+        <form method="post">  
+            <input type="text" name="username" placeholder="设置用户名" required>  
+            <input type="password" name="password" placeholder="设置密码" required>  
+            <button type="submit">立即注册</button>  
+        </form>  
+        <div style="text-align: center; margin-top: 15px;">  
+            <a href="/login" style="text-decoration: none; color: #666;">已有账号? 去登录</a>  
+        </div>  
+    </div>  
+</body>  
+</html>  
+
